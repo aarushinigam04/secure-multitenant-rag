@@ -21,6 +21,7 @@ from app.storage import ChunkRecord, SQLiteStorage
 # Storage Tests
 # ---------------------------------------------------------------------------
 
+
 @pytest.fixture
 def test_storage(tmp_path: Path) -> SQLiteStorage:
     """Create a clean isolated SQLite database in a temporary directory."""
@@ -172,9 +173,11 @@ def test_storage_model_version_isolation(test_storage: SQLiteStorage) -> None:
 # Ollama Client Tests (Mocked Transport)
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.anyio
 async def test_ollama_client_get_embedding_success() -> None:
     """Embedding call successfully extracts vector from /api/embeddings."""
+
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/api/embeddings"
         return httpx.Response(200, json={"embedding": [0.123, 0.456, 0.789]})
@@ -183,6 +186,7 @@ async def test_ollama_client_get_embedding_success() -> None:
     client = OllamaClient("http://127.0.0.1:11434")
 
     async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:11434") as mock_h:
+
         @asynccontextmanager
         async def mock_get_client(timeout: float) -> AsyncIterator[httpx.AsyncClient]:
             yield mock_h
@@ -195,6 +199,7 @@ async def test_ollama_client_get_embedding_success() -> None:
 @pytest.mark.anyio
 async def test_ollama_client_fallback_to_embed_endpoint() -> None:
     """If /api/embeddings is 404, fallback to /api/embed succeeds."""
+
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/api/embeddings":
             return httpx.Response(404, json={"error": "endpoint not found"})
@@ -206,6 +211,7 @@ async def test_ollama_client_fallback_to_embed_endpoint() -> None:
     client = OllamaClient("http://127.0.0.1:11434")
 
     async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:11434") as mock_h:
+
         @asynccontextmanager
         async def mock_get_client(timeout: float) -> AsyncIterator[httpx.AsyncClient]:
             yield mock_h
@@ -218,6 +224,7 @@ async def test_ollama_client_fallback_to_embed_endpoint() -> None:
 @pytest.mark.anyio
 async def test_ollama_client_chat_success() -> None:
     """Chat call successfully extracts assistant response."""
+
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/api/chat"
         return httpx.Response(
@@ -234,6 +241,7 @@ async def test_ollama_client_chat_success() -> None:
     client = OllamaClient("http://127.0.0.1:11434")
 
     async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:11434") as mock_h:
+
         @asynccontextmanager
         async def mock_get_client(timeout: float) -> AsyncIterator[httpx.AsyncClient]:
             yield mock_h
@@ -246,6 +254,7 @@ async def test_ollama_client_chat_success() -> None:
 @pytest.mark.anyio
 async def test_ollama_client_timeout_raises_ollama_timeout_error() -> None:
     """Timeout from Ollama raises OllamaTimeoutError."""
+
     def handler(request: httpx.Request) -> httpx.Response:
         raise httpx.ReadTimeout("Read timed out")
 
@@ -253,6 +262,7 @@ async def test_ollama_client_timeout_raises_ollama_timeout_error() -> None:
     client = OllamaClient("http://127.0.0.1:11434")
 
     async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:11434") as mock_h:
+
         @asynccontextmanager
         async def mock_get_client(timeout: float) -> AsyncIterator[httpx.AsyncClient]:
             yield mock_h
@@ -268,6 +278,7 @@ async def test_ollama_client_timeout_raises_ollama_timeout_error() -> None:
 @pytest.mark.anyio
 async def test_ollama_client_connection_error_raises_ollama_connection_error() -> None:
     """Connection failure raises OllamaConnectionError."""
+
     def handler(request: httpx.Request) -> httpx.Response:
         raise httpx.ConnectError("Connection refused")
 
@@ -275,6 +286,7 @@ async def test_ollama_client_connection_error_raises_ollama_connection_error() -
     client = OllamaClient("http://127.0.0.1:11434")
 
     async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:11434") as mock_h:
+
         @asynccontextmanager
         async def mock_get_client(timeout: float) -> AsyncIterator[httpx.AsyncClient]:
             yield mock_h
@@ -287,6 +299,7 @@ async def test_ollama_client_connection_error_raises_ollama_connection_error() -
 @pytest.mark.anyio
 async def test_ollama_client_server_error_and_malformed_json() -> None:
     """HTTP 500 or malformed JSON raises OllamaResponseError."""
+
     # HTTP 500
     def handler_500(request: httpx.Request) -> httpx.Response:
         return httpx.Response(500, text="Internal Server Error")
@@ -297,6 +310,7 @@ async def test_ollama_client_server_error_and_malformed_json() -> None:
     async with httpx.AsyncClient(
         transport=transport_500, base_url="http://127.0.0.1:11434"
     ) as mock_5:
+
         @asynccontextmanager
         async def mock_get_client_500(timeout: float) -> AsyncIterator[httpx.AsyncClient]:
             yield mock_5
@@ -313,6 +327,7 @@ async def test_ollama_client_server_error_and_malformed_json() -> None:
     async with httpx.AsyncClient(
         transport=transport_bad_json, base_url="http://127.0.0.1:11434"
     ) as mock_b:
+
         @asynccontextmanager
         async def mock_get_client_bad(timeout: float) -> AsyncIterator[httpx.AsyncClient]:
             yield mock_b

@@ -34,13 +34,15 @@ def log_ingest(
     duration_ms: float,
 ) -> None:
     """Log document ingestion audit event (metadata only)."""
-    _emit({
-        "event": "ingest",
-        "tenant": tenant,
-        "document_id": document_id,
-        "chunk_count": chunk_count,
-        "duration_ms": round(duration_ms, 2),
-    })
+    _emit(
+        {
+            "event": "ingest",
+            "tenant": tenant,
+            "document_id": document_id,
+            "chunk_count": chunk_count,
+            "duration_ms": round(duration_ms, 2),
+        }
+    )
 
 
 def log_delete(
@@ -49,12 +51,14 @@ def log_delete(
     duration_ms: float,
 ) -> None:
     """Log document deletion audit event (metadata only)."""
-    _emit({
-        "event": "delete",
-        "tenant": tenant,
-        "document_id": document_id,
-        "duration_ms": round(duration_ms, 2),
-    })
+    _emit(
+        {
+            "event": "delete",
+            "tenant": tenant,
+            "document_id": document_id,
+            "duration_ms": round(duration_ms, 2),
+        }
+    )
 
 
 def log_query(
@@ -63,28 +67,34 @@ def log_query(
     duration_ms: float,
 ) -> None:
     """Log question-answering query audit event (metadata only)."""
-    _emit({
-        "event": "query",
-        "tenant": tenant,
-        "source_count": source_count,
-        "duration_ms": round(duration_ms, 2),
-    })
+    _emit(
+        {
+            "event": "query",
+            "tenant": tenant,
+            "source_count": source_count,
+            "duration_ms": round(duration_ms, 2),
+        }
+    )
 
 
 def log_auth_failure(reason: str, client_ip: str | None = None) -> None:
     """Log authentication or authorization failure audit event (metadata only)."""
-    _emit({
-        "event": "auth_failure",
-        "reason": reason,
-        "client_ip": client_ip or "unknown",
-    })
+    _emit(
+        {
+            "event": "auth_failure",
+            "reason": reason,
+            "client_ip": client_ip or "unknown",
+        }
+    )
 
 
 def log_model_failure(tenant: str, model: str, error_type: str) -> None:
     """Log Ollama model service failure audit event (metadata only)."""
-    _emit({
-        "event": "model_failure",
-        "tenant": tenant,
-        "model": model,
-        "error_type": error_type,
-    })
+    _emit(
+        {
+            "event": "model_failure",
+            "tenant": tenant,
+            "model": model,
+            "error_type": error_type,
+        }
+    )

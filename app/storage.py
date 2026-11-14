@@ -12,6 +12,8 @@ Architecture rules enforced:
 import json
 import sqlite3
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -56,17 +58,21 @@ class SQLiteStorage:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.init_db()
 
-    def _get_connection(self) -> sqlite3.Connection:
-        """Create a new SQLite connection with foreign keys enabled."""
+    @contextmanager
+    def _connection(self) -> Iterator[sqlite3.Connection]:
+        """Context manager opening a connection with foreign keys enabled, ensuring it is closed."""
         conn = sqlite3.connect(str(self.db_path))
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON;")
         conn.execute("PRAGMA journal_mode = WAL;")
-        return conn
+        try:
+            yield conn
+        finally:
+            conn.close()
 
     def init_db(self) -> None:
         """Initialize database schema with composite primary and foreign keys."""
-        with self._get_connection() as conn:
+        with self._connection() as conn, conn:
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS documents (
                     tenant TEXT NOT NULL,
@@ -93,7 +99,6 @@ class SQLiteStorage:
                 CREATE INDEX IF NOT EXISTS idx_chunks_tenant_model
                 ON chunks (tenant, embedding_model);
             """)
-            conn.commit()
 
     def insert_document_and_chunks(
         self,
@@ -108,42 +113,38 @@ class SQLiteStorage:
         If any error occurs, the transaction rolls back leaving zero partial rows.
         """
         now = time.time()
-        conn = self._get_connection()
-        try:
-            with conn:
-                conn.execute(
-                    """
-                    INSERT INTO documents (tenant, id, title, created_at)
-                    VALUES (?, ?, ?, ?);
-                    """,
-                    (tenant, document_id, title, now),
+        with self._connection() as conn, conn:
+            conn.execute(
+                """
+                INSERT INTO documents (tenant, id, title, created_at)
+                VALUES (?, ?, ?, ?);
+                """,
+                (tenant, document_id, title, now),
+            )
+            chunk_rows = [
+                (
+                    tenant,
+                    document_id,
+                    chunk.position,
+                    chunk.content,
+                    json.dumps(chunk.embedding),
+                    embedding_model,
                 )
-                chunk_rows = [
-                    (
-                        tenant,
-                        document_id,
-                        chunk.position,
-                        chunk.content,
-                        json.dumps(chunk.embedding),
-                        embedding_model,
-                    )
-                    for chunk in chunks
-                ]
-                conn.executemany(
-                    """
-                    INSERT INTO chunks (
-                        tenant, document_id, position, content, embedding, embedding_model
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?);
-                    """,
-                    chunk_rows,
+                for chunk in chunks
+            ]
+            conn.executemany(
+                """
+                INSERT INTO chunks (
+                    tenant, document_id, position, content, embedding, embedding_model
                 )
-        finally:
-            conn.close()
+                VALUES (?, ?, ?, ?, ?, ?);
+                """,
+                chunk_rows,
+            )
 
     def get_chunks_for_tenant(self, tenant: str, embedding_model: str) -> list[StoredChunk]:
         """Fetch all chunks belonging to a tenant matching the active embedding model."""
-        with self._get_connection() as conn:
+        with self._connection() as conn:
             cursor = conn.execute(
                 """
                 SELECT
@@ -178,7 +179,7 @@ class SQLiteStorage:
 
         Returns True if a document was deleted, False if not found or belongs to another tenant.
         """
-        with self._get_connection() as conn:
+        with self._connection() as conn:
             cursor = conn.execute(
                 """
                 DELETE FROM documents
@@ -191,7 +192,7 @@ class SQLiteStorage:
 
     def get_tenant_chunk_count(self, tenant: str) -> int:
         """Return the total number of chunks currently stored for a tenant."""
-        with self._get_connection() as conn:
+        with self._connection() as conn:
             cursor = conn.execute(
                 """
                 SELECT COUNT(*) FROM chunks
@@ -204,7 +205,7 @@ class SQLiteStorage:
 
     def get_document(self, tenant: str, document_id: str) -> DocumentRecord | None:
         """Retrieve document header if it exists within caller's tenant."""
-        with self._get_connection() as conn:
+        with self._connection() as conn:
             cursor = conn.execute(
                 """
                 SELECT tenant, id, title, created_at
@@ -225,7 +226,7 @@ class SQLiteStorage:
 
     def get_document_chunks(self, tenant: str, document_id: str) -> list[StoredChunk]:
         """Retrieve all chunks belonging to a specific document within a tenant."""
-        with self._get_connection() as conn:
+        with self._connection() as conn:
             cursor = conn.execute(
                 """
                 SELECT

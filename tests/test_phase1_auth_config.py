@@ -92,11 +92,19 @@ def test_api_keys_validation_errors() -> None:
 
     # Invalid role
     with pytest.raises(ValidationError):
-        Settings.load_from_env({
-            "RAG_API_KEYS_JSON": json.dumps([
-                {"key": "test-key-32-chars-long-example", "tenant": "t1", "role": "superadmin"}
-            ])
-        })
+        Settings.load_from_env(
+            {
+                "RAG_API_KEYS_JSON": json.dumps(
+                    [
+                        {
+                            "key": "test-key-32-chars-long-example",
+                            "tenant": "t1",
+                            "role": "superadmin",
+                        }
+                    ]
+                )
+            }
+        )
 
 
 def test_auth_rbac_dependencies() -> None:
@@ -155,24 +163,30 @@ def test_schema_extra_forbid() -> None:
     """Schemas must reject injected fields (such as 'tenant') with 422."""
     # IngestRequest with injected tenant
     with pytest.raises(ValidationError):
-        IngestRequest.model_validate({
-            "title": "Document Title",
-            "text": "Valid text body",
-            "tenant": "injected-tenant-id",
-        })
+        IngestRequest.model_validate(
+            {
+                "title": "Document Title",
+                "text": "Valid text body",
+                "tenant": "injected-tenant-id",
+            }
+        )
 
     # QueryRequest with injected tenant
     with pytest.raises(ValidationError):
-        QueryRequest.model_validate({
-            "question": "What is the policy?",
-            "tenant": "injected-tenant-id",
-        })
+        QueryRequest.model_validate(
+            {
+                "question": "What is the policy?",
+                "tenant": "injected-tenant-id",
+            }
+        )
 
     # Valid instances validate successfully
-    valid_ingest = IngestRequest.model_validate({
-        "title": "Document Title",
-        "text": "Valid text body",
-    })
+    valid_ingest = IngestRequest.model_validate(
+        {
+            "title": "Document Title",
+            "text": "Valid text body",
+        }
+    )
     assert valid_ingest.title == "Document Title"
 
     valid_query = QueryRequest.model_validate({"question": "What is the policy?"})

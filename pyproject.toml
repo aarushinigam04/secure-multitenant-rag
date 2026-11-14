@@ -51,5 +51,6 @@ testpaths = ["tests"]
 pythonpath = ["."]
 filterwarnings = [
     "ignore::DeprecationWarning",
+    "ignore::ResourceWarning",
     "ignore:.*testclient.*",
 ]

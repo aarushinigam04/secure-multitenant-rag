@@ -183,9 +183,7 @@ def create_app() -> FastAPI:
         chunk_records: list[ChunkRecord] = []
         for pos, chunk_str in enumerate(chunks):
             embedding = await ollama.get_embedding(chunk_str, settings.rag_embed_model)
-            chunk_records.append(
-                ChunkRecord(position=pos, content=chunk_str, embedding=embedding)
-            )
+            chunk_records.append(ChunkRecord(position=pos, content=chunk_str, embedding=embedding))
 
         # Commit document + chunks atomically
         storage.insert_document_and_chunks(
@@ -250,9 +248,7 @@ def create_app() -> FastAPI:
         query_embedding = await ollama.get_embedding(request.question, settings.rag_embed_model)
 
         # 2. Retrieve chunks for caller tenant
-        candidate_chunks = storage.get_chunks_for_tenant(
-            identity.tenant, settings.rag_embed_model
-        )
+        candidate_chunks = storage.get_chunks_for_tenant(identity.tenant, settings.rag_embed_model)
 
         # 3. Score and rank candidates by cosine similarity
         scored_chunks = rank_chunks(

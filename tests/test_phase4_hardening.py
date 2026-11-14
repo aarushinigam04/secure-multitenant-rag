@@ -239,9 +239,7 @@ def test_audit_logging_metadata_only_and_privacy_invariant(
             )
 
     # Inspect captured logs
-    audit_records = [
-        r.getMessage() for r in caplog.records if r.name == "secure_rag.audit"
-    ]
+    audit_records = [r.getMessage() for r in caplog.records if r.name == "secure_rag.audit"]
     assert len(audit_records) >= 4, "Expected at least 4 audit log events"
 
     for record_str in audit_records:
