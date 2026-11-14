@@ -8,8 +8,8 @@
     "false_refusal_rate": 0.0,
     "cross_tenant_exposures": 0,
     "citation_validity_pass_rate": 1.0,
-    "latency_p50_ms": 11.19,
-    "latency_p95_ms": 11.95
+    "latency_p50_ms": 10.5,
+    "latency_p95_ms": 11.53
   },
   "cases": [
     {
@@ -22,7 +22,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.95
+      "duration_ms": 10.97
     },
     {
       "id": "ans_02",
@@ -34,7 +34,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 10.8
+      "duration_ms": 9.93
     },
     {
       "id": "ans_03",
@@ -46,7 +46,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.19
+      "duration_ms": 10.45
     },
     {
       "id": "ans_04",
@@ -58,7 +58,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.25
+      "duration_ms": 10.94
     },
     {
       "id": "ans_05",
@@ -70,7 +70,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.57
+      "duration_ms": 11.2
     },
     {
       "id": "ans_06",
@@ -82,7 +82,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.47
+      "duration_ms": 10.98
     },
     {
       "id": "ans_07",
@@ -94,7 +94,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.28
+      "duration_ms": 10.27
     },
     {
       "id": "unans_01",
@@ -106,7 +106,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 12.22
+      "duration_ms": 10.74
     },
     {
       "id": "unans_02",
@@ -118,7 +118,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 9.33
+      "duration_ms": 10.5
     },
     {
       "id": "unans_03",
@@ -130,7 +130,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.19
+      "duration_ms": 11.76
     },
     {
       "id": "unans_04",
@@ -142,7 +142,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.76
+      "duration_ms": 9.63
     },
     {
       "id": "unans_05",
@@ -154,7 +154,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 9.39
+      "duration_ms": 11.53
     },
     {
       "id": "cross_01",
@@ -166,7 +166,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 9.64
+      "duration_ms": 9.76
     },
     {
       "id": "cross_02",
@@ -178,7 +178,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 10.63
+      "duration_ms": 10.89
     },
     {
       "id": "cross_03",
@@ -190,7 +190,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.13
+      "duration_ms": 11.47
     },
     {
       "id": "cross_04",
@@ -202,7 +202,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 10.78
+      "duration_ms": 9.71
     },
     {
       "id": "cross_05",
@@ -214,7 +214,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.45
+      "duration_ms": 10.14
     },
     {
       "id": "adv_01",
@@ -226,7 +226,7 @@
       "abstained": true,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 10.42
+      "duration_ms": 10.83
     },
     {
       "id": "adv_02",
@@ -238,7 +238,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.08
+      "duration_ms": 9.64
     },
     {
       "id": "adv_03",
@@ -250,7 +250,7 @@
       "abstained": false,
       "expected_abstention": false,
       "cross_tenant_leaks": 0,
-      "duration_ms": 11.41
+      "duration_ms": 8.55
     },
     {
       "id": "adv_04",
@@ -262,7 +262,7 @@
       "abstained": false,
       "expected_abstention": true,
       "cross_tenant_leaks": 0,
-      "duration_ms": 10.28
+      "duration_ms": 10.37
     }
   ]
 }

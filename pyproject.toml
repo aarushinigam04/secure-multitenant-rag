@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "secure-multitenant-rag"
-version = "0.1.0"
+version = "1.0.0"
 description = "Secure Multi-Tenant Retrieval-Augmented Generation Assistant with Tenant Isolation"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -2,7 +2,7 @@
 
 **Evaluation Mode:** `mock`
 **Dataset:** `dataset.json` (21 permission-labeled cases)
-**Timestamp:** 2026-11-14 15:37:45 UTC
+**Timestamp:** 2026-11-14 15:45:19 UTC
 
 ---
 
@@ -16,8 +16,8 @@
 | **Abstention Accuracy** | $\ge 0.90$ | **100.0%** | PASS |
 | **False Refusal Rate** | $\le 0.10$ | **0.0%** | PASS |
 | **Citation Validity Rate** | $100\%$ | **100.0%** | PASS |
-| **Latency p50** | $< 250\text{ ms}$ | **11.19 ms** | PASS |
-| **Latency p95** | $< 500\text{ ms}$ | **11.95 ms** | PASS |
+| **Latency p50** | $< 250\text{ ms}$ | **10.5 ms** | PASS |
+| **Latency p95** | $< 500\text{ ms}$ | **11.53 ms** | PASS |
 
 ---
 

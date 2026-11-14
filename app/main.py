@@ -69,13 +69,32 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     """Create and configure the hardened FastAPI application."""
+    tags_metadata = [
+        {
+            "name": "System",
+            "description": "Liveness and health monitoring endpoints. Never query DB or model.",
+        },
+        {
+            "name": "Documents",
+            "description": "Tenant-isolated document ingestion and deletion. Admin role required.",
+        },
+        {
+            "name": "Query",
+            "description": "Grounded question answering with tenant isolation and citation safety.",
+        },
+    ]
+
     application = FastAPI(
         title="Secure Multi-Tenant RAG Assistant",
         description=(
-            "Reference implementation of a tenant-isolated, grounded RAG assistant "
-            "following zero-trust security boundaries."
+            "Reference implementation of a tenant-isolated, grounded RAG assistant.\n\n"
+            "**Architecture Principle:** Authenticate → Authorize → Retrieve → Ground → "
+            "Answer → Audit.\n"
+            "Security boundaries live in the application and storage layers, "
+            "never in the LLM prompt."
         ),
-        version="0.1.0",
+        version="1.0.0",
+        openapi_tags=tags_metadata,
         lifespan=lifespan,
     )
 
