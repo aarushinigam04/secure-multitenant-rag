@@ -54,3 +54,6 @@ filterwarnings = [
     "ignore::ResourceWarning",
     "ignore:.*testclient.*",
 ]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
